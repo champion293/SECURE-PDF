@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PDF Share — Upload &amp; Get Unique Link</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="page">
+
+    <div class="brand">
+      <div class="brand-dot"></div>
+      <h1>PDF<span>Share</span></h1>
+    </div>
+
+    <div class="glass-card">
+      <h2>File Upload karein</h2>
+      <p class="subtitle">PDF ya Text file upload karein, apna unique link, password (optional) aur open-limit (optional) set karein.</p>
+
+      <div class="dropzone" id="dropzone">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4M12 4l-4 4M12 4l4 4"/>
+          <path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/>
+        </svg>
+        <p><b>Click karein</b> ya file yahan drag karein</p>
+        <p>PDF ya .txt file supported (max 8MB)</p>
+        <input type="file" id="fileInput" accept=".pdf,.txt,application/pdf,text/plain" />
+      </div>
+
+      <div class="file-chip" id="fileChip">
+        <span class="name" id="fileName">—</span>
+        <button id="removeFile" title="Remove">✕</button>
+      </div>
+
+      <div class="option-row">
+        <div class="option-label">
+          <strong>🔒 Password Protection</strong>
+          <small>Viewer ko password enter karna hoga</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="passwordToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="option-input" id="passwordInputWrap">
+        <input type="password" id="passwordValue" maxlength="10" placeholder="1 se 10 digit password" inputmode="numeric" />
+      </div>
+
+      <div class="option-row">
+        <div class="option-label">
+          <strong>👁 Open Limit</strong>
+          <small>Link sirf itni baar open ho sakega</small>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="limitToggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="option-input" id="limitInputWrap">
+        <input type="number" id="limitValue" min="1" placeholder="Kitni baar open ho sakta hai" />
+      </div>
+
+      <button class="btn" id="generateBtn" disabled>Unique Link Generate Karein</button>
+
+      <div class="result" id="result">
+        <div class="link-box">
+          <input type="text" id="generatedLink" readonly />
+          <button class="copy-btn" id="copyBtn">Copy</button>
+        </div>
+        <div id="tagsWrap"></div>
+        <p class="footnote">Ye link kisi bhi device/browser se khola ja sakta hai.</p>
+      </div>
+
+    </div>
+
+    <div class="footer-credit">
+      Crafted with <span class="heart">♥</span> premium experience by <b>ABDULMATEEN</b>
+    </div>
+
+  </div>
+
+  <!-- Supabase client library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cursor-effect.js"></script>
+</body>
+</html>
